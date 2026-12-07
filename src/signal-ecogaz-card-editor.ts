@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
+import { DOMAIN } from './const';
 import { localize, pickLanguage, type SupportedLanguage, type TranslationKey } from './localize';
 import type { HomeAssistant, SignalEcogazCardConfig } from './types';
 
@@ -97,7 +98,7 @@ export class SignalEcogazCardEditor extends LitElement {
       return [];
     }
     return Object.keys(hass.states)
-      .filter((id) => id.startsWith('sensor.signal_ecogaz_'))
+      .filter((id) => id.startsWith(`sensor.${DOMAIN}_`))
       .map((id) => ({ id, name: this._nameFor(id) }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }

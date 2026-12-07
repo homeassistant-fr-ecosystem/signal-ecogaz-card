@@ -4,14 +4,6 @@ export const DOMAIN = 'signal_ecogaz';
 
 export const VERSION = '0.1.0';
 
-export const DEFAULT_ENTITIES: readonly string[] = [
-  'sensor.signal_ecogaz_level_in_0_days',
-  'sensor.signal_ecogaz_level_in_1_days',
-  'sensor.signal_ecogaz_level_in_2_days',
-  'sensor.signal_ecogaz_level_in_3_days',
-  'sensor.signal_ecogaz_level_in_4_days',
-];
-
 export type EcogazTone = 'ok' | 'warn' | 'alarm' | 'unknown';
 
 export interface EcogazLevelInfo {

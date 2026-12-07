@@ -2,7 +2,6 @@
   "card.default_title": "Signal ÉcoGaz",
   "error.config_missing": "signal-ecogaz-card : configuration manquante",
   "error.no_entities": "Aucune entité ÉcoGaz trouvée. Ajoutez l'option « entities ».",
-  "error.entity_not_found": "L'entité « {entity} » est introuvable. Vérifiez l'option « entities » de la carte.",
   "level.normal": "Normale",
   "level.high": "Élevée",
   "level.tight": "Tendue",

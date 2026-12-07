@@ -4,10 +4,9 @@ A Lovelace card for the Home Assistant integration
 [signal_ecogaz](https://github.com/kamaradclimber/signal_ecogaz): it shows the
 RTE ÉcoGaz signal (gas supply risk level) day by day, from today to D+4.
 
-**English** · [Français](docs/fr/README.md)
+**English**
 
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
-[![HACS Validation](https://github.com/homeassistant-fr-ecosystem/signal-ecogaz-card/actions/workflows/validate.yml/badge.svg)](https://github.com/homeassistant-fr-ecosystem/signal-ecogaz-card/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/homeassistant-fr-ecosystem/signal-ecogaz-card)](https://github.com/homeassistant-fr-ecosystem/signal-ecogaz-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/homeassistant-fr-ecosystem/signal-ecogaz-card/blob/main/LICENSE)
 
