@@ -103,6 +103,12 @@ export class SignalEcogazCardEditor extends LitElement {
       .sort((a, b) => a.name.localeCompare(b.name));
   }
 
+  /** DOM-safe id for an entity checkbox: entity ids contain dots, which break
+   *  CSS selectors and can interfere with label/<input> association. */
+  private _entityCheckboxId(entityId: string): string {
+    return `entity-${entityId.replace(/\./g, '__')}`;
+  }
+
   private _update(patch: Partial<SignalEcogazCardConfig>): void {
     if (!this._config) {
       return;
@@ -146,13 +152,13 @@ export class SignalEcogazCardEditor extends LitElement {
               (o) => html`
                 <div class="checkbox-row">
                   <input
-                    id=${`entity-${o.id}`}
+                    id=${this._entityCheckboxId(o.id)}
                     type="checkbox"
                     .checked=${configured.includes(o.id)}
                     @change=${(ev: Event) =>
                       this._toggleEntity(o.id, (ev.target as HTMLInputElement).checked)}
                   />
-                  <label for=${`entity-${o.id}`}>${o.name}</label>
+                  <label for=${this._entityCheckboxId(o.id)}>${o.name}</label>
                 </div>
               `,
             )}
