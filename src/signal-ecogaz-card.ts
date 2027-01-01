@@ -207,21 +207,31 @@ export class SignalEcogazCard extends LitElement {
   }
 
   private _renderCompact(entities: string[]): TemplateResult {
-    const entity = this._entity(entities[0]);
-    const available = isAvailable(entity);
-    const indice = available && entity!.attributes?.indice_de_couleur !== undefined
-      ? Number(entity!.attributes.indice_de_couleur)
-      : null;
-    const info = ecogazLevelInfo(indice);
-    return html`
-      <div class="compact">
-        <ha-icon class=${`tone-${info.tone}`} icon=${info.icon}></ha-icon>
-        <span class="value tone-${info.tone}">
-          ${this._t(info.labelKey)}
-        </span>
-        <span class="caption">${this._t(dayLabelKey(0))}</span>
-      </div>
-    `;
+    const items = entities.map((entityId, index) => {
+      const entity = this._entity(entityId);
+      const available = isAvailable(entity);
+      const indice = available && entity!.attributes?.indice_de_couleur !== undefined
+        ? Number(entity!.attributes.indice_de_couleur)
+        : null;
+      const info = ecogazLevelInfo(indice);
+      return html`
+        <div
+          class="compact-item clickable"
+          role="button"
+          tabindex="0"
+          @click=${() => this._moreInfo(entityId)}
+          @keydown=${(e: KeyboardEvent) =>
+            this._onClickableKey(e, entityId)}
+        >
+          <ha-icon class=${`tone-${info.tone}`} icon=${info.icon}></ha-icon>
+          <span class="value tone-${info.tone}">
+            ${this._t(info.labelKey)}
+          </span>
+          <span class="caption">${this._t(dayLabelKey(index))}</span>
+        </div>
+      `;
+    });
+    return html`<div class="compacts">${items}</div>`;
   }
 }
 

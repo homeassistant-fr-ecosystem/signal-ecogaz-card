@@ -118,59 +118,77 @@ export const cardStyles = css`
   }
 
   /* ---------- compact view ---------- */
-  .compact {
+  .compacts {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .compact-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     padding: 12px 16px;
     border-radius: 12px;
     background: var(--secondary-background-color, rgba(0, 0, 0, 0.04));
+    cursor: pointer;
+    transition: background 0.15s ease;
   }
 
-  .compact ha-icon {
+  .compact-item:hover {
+    background: var(--secondary-background-color, rgba(0, 0, 0, 0.08));
+  }
+
+  .compact-item:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  .compact-item ha-icon {
     --mdc-icon-size: 28px;
     flex: none;
   }
 
-  .compact ha-icon.tone-ok {
+  .compact-item ha-icon.tone-ok {
     color: var(--success-color, #43a047);
   }
 
-  .compact ha-icon.tone-warn {
+  .compact-item ha-icon.tone-warn {
     color: var(--warning-color, #ffa600);
   }
 
-  .compact ha-icon.tone-alarm {
+  .compact-item ha-icon.tone-alarm {
     color: var(--error-color, #db4437);
   }
 
-  .compact ha-icon.tone-unknown {
+  .compact-item ha-icon.tone-unknown {
     color: var(--secondary-text-color);
   }
 
-  .compact .value {
+  .compact-item .value {
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--primary-text-color);
   }
 
-  .compact .value.tone-ok {
+  .compact-item .value.tone-ok {
     color: var(--success-color, #43a047);
   }
 
-  .compact .value.tone-warn {
+  .compact-item .value.tone-warn {
     color: var(--warning-color, #ffa600);
   }
 
-  .compact .value.tone-alarm {
+  .compact-item .value.tone-alarm {
     color: var(--error-color, #db4437);
   }
 
-  .compact .value.tone-unknown {
+  .compact-item .value.tone-unknown {
     color: var(--secondary-text-color);
   }
 
-  .compact .caption {
+  .compact-item .caption {
     font-size: 0.85rem;
     color: var(--secondary-text-color);
   }
