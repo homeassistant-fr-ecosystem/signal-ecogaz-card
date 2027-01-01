@@ -3,7 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js';
 
 import './signal-ecogaz-card-editor';
 
-import { DOMAIN, VERSION, ecogazLevelInfo, dayLabelKey } from './const';
+import { DOMAIN, ecogazLevelInfo, dayLabelKey } from './const';
 import { localize, pickLanguage, type SupportedLanguage, type TranslationKey } from './localize';
 import { isAvailable } from './format';
 import { cardStyles } from './styles';
@@ -22,7 +22,7 @@ export class SignalEcogazCard extends LitElement {
 
   private _unsubscribe?: () => void;
 
-  static async getConfigElement(): Promise<HTMLElement> {
+  static getConfigElement(): HTMLElement {
     return document.createElement('signal-ecogaz-card-editor');
   }
 
@@ -177,8 +177,8 @@ export class SignalEcogazCard extends LitElement {
     const tiles = entities.map((entityId, index) => {
       const entity = this._entity(entityId);
       const available = isAvailable(entity);
-      const indice = available
-        ? Number(entity!.attributes?.indice_de_couleur)
+      const indice = available && entity!.attributes?.indice_de_couleur !== undefined
+        ? Number(entity!.attributes.indice_de_couleur)
         : null;
       const info = ecogazLevelInfo(indice);
       return html`
@@ -209,8 +209,8 @@ export class SignalEcogazCard extends LitElement {
   private _renderCompact(entities: string[]): TemplateResult {
     const entity = this._entity(entities[0]);
     const available = isAvailable(entity);
-    const indice = available
-      ? Number(entity!.attributes?.indice_de_couleur)
+    const indice = available && entity!.attributes?.indice_de_couleur !== undefined
+      ? Number(entity!.attributes.indice_de_couleur)
       : null;
     const info = ecogazLevelInfo(indice);
     return html`
@@ -256,8 +256,4 @@ window.customCards.push({
   },
 });
 
-console.info(
-  `%c SIGNAL-ECOGAZ-CARD %c v${VERSION} `,
-  'color:#fff;background:#ff6d00;font-weight:700;border-radius:4px 0 0 4px;',
-  'color:#ff6d00;background:transparent;font-weight:700;border-radius:0 4px 4px 0;',
-);
+

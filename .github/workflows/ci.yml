@@ -71,6 +71,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Check locale keys
+        run: npm run check:locales
+
       - name: Unit tests
         run: npm test
 
@@ -99,7 +102,8 @@ jobs:
           SIZE=$(wc -c < dist/signal-ecogaz-card.js)
           echo "Bundle size: $((SIZE / 1024)) KB"
           if [ "$SIZE" -gt 1048576 ]; then
-            echo "::warning::Bundle size is larger than 1 MB"
+            echo "::error::Bundle size is larger than 1 MB"
+            exit 1
           else
             echo "Bundle size is acceptable"
           fi

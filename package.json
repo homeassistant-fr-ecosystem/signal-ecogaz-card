@@ -24,6 +24,7 @@
     "watch": "rollup -c -w",
     "lint": "eslint src test",
     "typecheck": "tsc --noEmit",
+    "check:locales": "node scripts/check-locales.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"

@@ -119,9 +119,16 @@ export class SignalEcogazCardEditor extends LitElement {
 
   private _toggleEntity(entityId: string, checked: boolean): void {
     const current = this._config?.entities ?? [];
-    const next = checked
-      ? [...new Set([...current, entityId])]
-      : current.filter((id) => id !== entityId);
+    let next: string[];
+    if (checked) {
+      next = [...new Set([...current, entityId])];
+    } else {
+      next = current.filter((id) => id !== entityId);
+      // Prevent removing the last entity - reset to default instead
+      if (next.length === 0) {
+        next = [`sensor.${DOMAIN}_level_in_0_days`];
+      }
+    }
     this._update({ entities: next });
   }
 
